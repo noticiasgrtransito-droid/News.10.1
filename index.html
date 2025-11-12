@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CONGRL - Centro Operacional de Notícias GRL</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+</head>
+<body>
+<header class="topbar">
+  <div class="container top-inner">
+    <div class="brand">
+      <div class="logo">🚚</div>
+      <div>
+        <h1 class="title">CONGRL - Centro Operacional de Notícias GRL</h1>
+        <div id="now" class="now">—</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="q" type="text" placeholder="Buscar por palavra-chave (ex: roubo, BR-101)" />
+      <select id="typeSelect">
+        <option value="">Todos os tipos</option>
+        <option>Acidente</option><option>Roubo</option><option>Furto</option><option>Trânsito</option><option>Interdição</option>
+      </select>
+      <select id="regionSelect">
+        <option value="">Todas regiões</option>
+        <option>Sudeste</option><option>Sul</option><option>Centro-Oeste</option><option>Norte</option><option>Nordeste</option>
+      </select>
+      <select id="rodoviaSelect">
+        <option value="">Todas rodovias</option>
+        <option>BR-101</option><option>BR-116</option><option>BR-386</option><option>BR-153</option><option>BR-050</option><option>SP-348</option><option>Imigrantes</option><option>Rodoanel</option>
+      </select>
+      <button id="searchBtn" class="btn secondary">Buscar</button>
+      <button id="refreshBtn" class="btn">Atualizar</button>
+      <button id="downloadCSV" class="btn small">Baixar CSV</button>
+      <button id="openMapBtn" class="btn">Abrir mapa</button>
+    </div>
+  </div>
+</header>
+
+<main class="container main">
+  <section class="card feed">
+    <div class="card-head">
+      <h2>Últimas notícias</h2>
+      <div class="meta">Última coleta: <span id="lastFetched">-</span> • <span id="count">-</span></div>
+    </div>
+    <div id="list" class="list">Carregando...</div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="card sources">
+      <h3>Ver Concessionárias</h3>
+      <div id="concess">Carregando...</div>
+    </div>
+
+    <div class="card map-section">
+      <h3>Mapa — Rodovias em destaque</h3>
+      <div id="map" style="height:360px;border-radius:8px;"></div>
+      <div class="map-actions">
+        <button id="zoomAll" class="btn small">Centralizar todas</button>
+        <button id="zoomRoute" class="btn small">Centralizar Santos→Anápolis</button>
+        <a id="openGoogle" class="btn small" target="_blank" rel="noopener">Abrir no Google Maps (tráfego)</a>
+      </div>
+      <p class="small">Mapa com rotas/rodovias destacadas e marcadores das concessionárias. Para tráfego em tempo real, abra no Google Maps.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">
+  © CONGRL - Centro Operacional de Notícias GRL — Fontes públicas • Protótipo
+</footer>
+
+<!-- libs -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="script.js"></script>
+</body>
+</html>
